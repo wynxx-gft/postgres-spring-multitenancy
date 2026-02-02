@@ -13,15 +13,16 @@ import br.com.fullcustom.postgresmultitenancy.services.exceptions.ObjectNotFound
 @Service
 public class PostService {
 
-    @Autowired
-    private PostRepository repo;
+	@Autowired
+	private PostRepository repo;
 
-    public Post findById(Long id) {
-        Optional<Post> obj = repo.findById(id);
-        return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto não encontrado"));
-    }
+	public Post findById(Long id) {
+		Optional<Post> obj = repo.findById(id);
+		return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto no encontrado"));
+	}
 
-    public List<Post> findAll() {
-        return repo.findAll();
-    }
+	public List<Post> findAll() {
+		return repo.findAll();
+	}
+
 }
