@@ -18,7 +18,7 @@ public class PostService {
 
     public Post findById(Long id) {
         Optional<Post> obj = repo.findById(id);
-        return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto não encontrado"));
+        return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto nÃ£o encontrado"));
     }
 
     public List<Post> findAll() {
