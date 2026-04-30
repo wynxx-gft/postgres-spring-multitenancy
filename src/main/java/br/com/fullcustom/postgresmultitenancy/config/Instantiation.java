@@ -1,7 +1,7 @@
 package br.com.fullcustom.postgresmultitenancy.config;
 
 import java.text.SimpleDateFormat;
-import java.util.Arrays;
+import java.util.List;
 import java.util.TimeZone;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,14 +34,14 @@ public class Instantiation implements CommandLineRunner {
         Author alex = new Author(null, "Alex Green", "alex@gmail.com");
         Author bob = new Author(null, "Bob Grey", "bob@gmail.com");
 
-        userRepository.saveAll(Arrays.asList(maria, alex, bob));
+        userRepository.saveAll(List.of(maria, alex, bob));
 
-        Post post1 = new Post(null, sdf.parse("21/03/2018"), "Partiu viagem", "Vou viajar para São Paulo. Abraços!", maria);
+        Post post1 = new Post(null, sdf.parse("21/03/2018"), "Partiu viagem", "Vou viajar para SÃ£o Paulo. AbraÃ§os!", maria);
         Post post2 = new Post(null, sdf.parse("23/03/2018"), "Bom dia", "Acordei feliz hoje!", maria);                
 
-        postReposiroty.saveAll(Arrays.asList(post1, post2));
+        postReposiroty.saveAll(List.of(post1, post2));
 
-        maria.getPosts().addAll(Arrays.asList(post1, post2));        
+        maria.getPosts().addAll(List.of(post1, post2));        
 		userRepository.save(maria);
     }
 
