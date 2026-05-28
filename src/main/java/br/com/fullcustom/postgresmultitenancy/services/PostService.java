@@ -1,27 +1,22 @@
-package br.com.fullcustom.postgresmultitenancy.services;
+package br.com.fullcustom.postgresmultitenancy.services
 
-import java.util.List;
-import java.util.Optional;
+import java.util.List
+import java.util.Optional
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.stereotype.Service
+import br.com.fullcustom.postgresmultitenancy.domain.Post
+import br.com.fullcustom.postgresmultitenancy.repository.PostRepository
+import br.com.fullcustom.postgresmultitenancy.services.exceptions.ObjectNotFoundException
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+Service
+public class PostService 
 
-import br.com.fullcustom.postgresmultitenancy.domain.Post;
-import br.com.fullcustom.postgresmultitenancy.repository.PostRepository;
-import br.com.fullcustom.postgresmultitenancy.services.exceptions.ObjectNotFoundException;
+Autowired
+private PostRepository repo
 
-@Service
-public class PostService {
+public Post findByIdLong id 
+var obj  repo.findByIdid
+return obj.orElseThrow  new ObjectNotFoundExceptionObjeto no encontrado 
 
-    @Autowired
-    private PostRepository repo;
-
-    public Post findById(Long id) {
-        Optional<Post> obj = repo.findById(id);
-        return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto não encontrado"));
-    }
-
-    public List<Post> findAll() {
-        return repo.findAll();
-    }
-}
+public ListPost findAll 
+return repo.findAll
