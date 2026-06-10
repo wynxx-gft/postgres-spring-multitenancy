@@ -1,48 +1,45 @@
-package br.com.fullcustom.postgresmultitenancy.services;
+package br.com.fullcustom.postgresmultitenancy.services
 
-import java.util.List;
-import java.util.Optional;
+import java.util.List
+import java.util.Optional
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.stereotype.Service
 
-import br.com.fullcustom.postgresmultitenancy.domain.Author;
-import br.com.fullcustom.postgresmultitenancy.repository.AuthorRepository;
-import br.com.fullcustom.postgresmultitenancy.services.exceptions.ObjectNotFoundException;
+import br.com.fullcustom.postgresmultitenancy.domain.Author
+import br.com.fullcustom.postgresmultitenancy.repository.AuthorRepository
+import br.com.fullcustom.postgresmultitenancy.services.exceptions.ObjectNotFoundException
 
-@Service
-public class AuthorService {
+Service
+public class AuthorService 
 
-    @Autowired
-    public AuthorRepository repository;
+	Autowired
+	public AuthorRepository repository
 
-    public List<Author> findAll() {
-        return repository.findAll();
-    }
+	public ListAuthor findAll 
+		return repository.findAll
+	
 
-    public Author findById(Long id) {
-        Optional<Author> obj = repository.findById(id);
-        return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto não encontrado"));
-    }
+	public Author findByIdLong id 
+		OptionalAuthor obj  repository.findByIdid
+		return obj.orElseThrow  new ObjectNotFoundExceptionObjeto no encontrado
+	
 
-    public Author insert(Author obj) {
-        return repository.save(obj);
-    }
+	public Author insertAuthor obj 
+		return repository.saveobj
+	
 
-    public void delete(Long id) {
-        findById(id);
-        repository.deleteById(id);
-    }
+	public void deleteLong id 
+		findByIdid
+		repository.deleteByIdid
+	
 
-    public Author update(Author obj) {
-        Author newObj = findById(obj.getId());
-        updateData(newObj, obj);
-        return repository.save(newObj);
-    }
+	public Author updateAuthor obj 
+		Author newObj  findByIdobj.getId
+		updateDatanewObj, obj
+		return repository.savenewObj
+	
 
-    private void updateData(Author newObj, Author obj) {
-        newObj.setName(obj.getName());
-        newObj.setEmail(obj.getEmail());
-    }
-
-}
+	private void updateDataAuthor newObj, Author obj 
+		newObj.setNameobj.getName
+		newObj.setEmailobj.getEmail
