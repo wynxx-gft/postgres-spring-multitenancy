@@ -1,4 +1,4 @@
-package br.com.fullcustom.postgresmultitenancy.config.web;
+package br.com.fullcustom.postgresmultitenancy.config.web
 
 public class ThreadTenantStorage {
 
